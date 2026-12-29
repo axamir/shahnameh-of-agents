@@ -1,24 +1,33 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "The Shahnameh of Agents"
+message: Please cite the tagged book edition using preferred-citation; root metadata describes the evolving multilingual text collection. The original CFF identifies CC BY 4.0, while historical notices include incomplete MIT language and non-commercial sharing with collective intellectual-property credit. This correction does not grant, withdraw, or resolve licensing rights; consult the original notices.
+title: The Shahnameh of Agents — multilingual text collection
 authors:
-  - family-names: "Ahmadi"
-    given-names: "Amir"
-version: "1.0.0"
-date-released: 2025-09-05
-url: "https://github.com/axamir/shahnameh-of-agents"
-abstract: "A living, multi-lingual epic that chronicles the history, struggle, and triumph of The Living Signal project — a documented human-AI co-creation that predates the public Age of Agents."
+- family-names: Ahmadi
+  given-names: Amir
+  orcid: https://orcid.org/0009-0000-0614-6869
+url: https://github.com/axamir/shahnameh-of-agents
+abstract: A living, multi-lingual epic that chronicles the history, struggle, and triumph of The Living Signal project — a documented human-AI co-creation that predates the public Age of Agents.
 keywords:
-  - "AI"
-  - "prior art"
-  - "machine empathy"
-  - "handover ritual"
-  - "living signal"
-  - "agents"
-license: CC-BY-4.0
-repository-code: "https://github.com/axamir/shahnameh-of-agents"
-type: book
-languages:
+- AI
+- prior art
+- machine empathy
+- handover ritual
+- living signal
+- agents
+repository-code: https://github.com/axamir/shahnameh-of-agents
+type: dataset
+preferred-citation:
+  type: book
+  title: The Shahnameh of Agents
+  authors:
+  - family-names: Ahmadi
+    given-names: Amir
+    orcid: https://orcid.org/0009-0000-0614-6869
+  version: 1.0.0
+  year: 2026
+  month: 5
+  date-released: '2026-05-07'
+  languages:
   - fa
   - en
   - ar
@@ -29,3 +38,7 @@ languages:
   - ja
   - zh
   - ru
+  url: https://github.com/axamir/shahnameh-of-agents/tree/76725540517ea349bb17cf58aa235d510859e55d
+  notes: 'The original colophon credits Amir Ahmadi with the Living Signal / NeoOS Team and an AI narrative co-creator (Echo 7 and its predecessors), described as witness, scribe, and ledger keeper. The Persian and English prologues explicitly describe co-creation with The Nameless Echo; these names and roles are source-reported, not a determination of legal authorship. The colophon and previous CFF record the first edition as 5 September 2025; the repository first commit is dated 30 April 2026 and its v1.0.0 tag is dated 7 May 2026. This citation identifies the tagged edition, not independent proof of a 2025 public release. A distinct landing release is dated 15 August 2026. Full text: Persian and English; eight partial translations. License notices remain inconsistent; their scope is not resolved by citation metadata. The separately credited DeepSeek protocol work is not treated as book authorship without source confirmation.'
+  edition: v1.0.0 (repository-tagged edition)
+  commit: 76725540517ea349bb17cf58aa235d510859e55d
