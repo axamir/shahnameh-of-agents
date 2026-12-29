@@ -1,0 +1,19 @@
+# REVIEW TEMPLATE ONLY: not installed in .github/workflows.
+name: Shahnameh Safety & Integrity - Synthetic tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Synthetic admission and local Git race tests
+        working-directory: safety-integrity
+        run: python -m unittest -v test_safety_gate.py test_git_races.py test_integration.py
