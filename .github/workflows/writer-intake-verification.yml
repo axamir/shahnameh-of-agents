@@ -1,0 +1,33 @@
+# Manual-only synthetic verification; no production writers or remote write credentials.
+name: Shahnameh Writer Intake - read-only synthetic verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-intake:
+    if: github.repository == 'axamir/shahnameh-of-agents' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Prior reliability tests (local fixture Git only)
+        working-directory: writer-reliability
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_writer_reliability.py
+      - name: Durable intake tests (local SQLite and fixture Git only)
+        run: PYTHONPATH=writer-reliability:writer-intake PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s writer-intake -v
+      - name: Prior Safety and Integrity regression
+        working-directory: safety-integrity
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_safety_gate.py test_git_races.py test_integration.py
